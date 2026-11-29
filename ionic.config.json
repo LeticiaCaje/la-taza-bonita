@@ -1,0 +1,7 @@
+{
+  "name": "la-taza-bonita",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
