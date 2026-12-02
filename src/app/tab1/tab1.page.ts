@@ -12,11 +12,14 @@ import {
   IonSpinner,
   IonSegment,
   IonSegmentButton,
-  IonLabel
+  IonLabel,
+  IonButton,
+  IonBadge
 } from '@ionic/angular';
 
 import { Producto } from '../models/producto';
 import { MenuService } from '../services/menu.service';
+import { PedidoService } from '../services/pedido.service';
 
 @Component({
   selector: 'app-tab1',
@@ -35,7 +38,9 @@ import { MenuService } from '../services/menu.service';
     IonSpinner,
     IonSegment,
     IonSegmentButton,
-    IonLabel
+    IonLabel,
+    IonButton,
+    IonBadge
   ],
 })
 export class Tab1Page implements OnInit {
@@ -52,7 +57,8 @@ export class Tab1Page implements OnInit {
 
   constructor(
     private menuService: MenuService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private pedidoService: PedidoService
   ) {}
 
   ngOnInit() {
@@ -88,6 +94,18 @@ export class Tab1Page implements OnInit {
         producto => producto.categoria === this.categoriaSeleccionada
       );
     }
+  }
+
+  agregarProducto(producto: Producto) {
+    this.pedidoService.agregarProducto(producto);
+  }
+
+  quitarProducto(id: number) {
+    this.pedidoService.quitarProducto(id);
+  }
+
+  obtenerCantidad(id: number): number {
+    return this.pedidoService.obtenerCantidad(id);
   }
 
 }

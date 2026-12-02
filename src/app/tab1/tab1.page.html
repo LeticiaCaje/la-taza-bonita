@@ -37,6 +37,26 @@
       <p>{{ producto.categoria }}</p>
       <p>{{ producto.descripcion }}</p>
       <h2>Gs. {{ producto.precio | number:'1.0-0' }}</h2>
+
+      <div class="ion-text-center">
+        <ion-button
+          fill="outline"
+          (click)="quitarProducto(producto.id)"
+          [disabled]="obtenerCantidad(producto.id) === 0">
+          -
+        </ion-button>
+
+        <ion-badge>
+          {{ obtenerCantidad(producto.id) }}
+        </ion-badge>
+
+        <ion-button
+          fill="outline"
+          (click)="agregarProducto(producto)">
+          +
+        </ion-button>
+      </div>
+
     </ion-card-content>
   </ion-card>
 
