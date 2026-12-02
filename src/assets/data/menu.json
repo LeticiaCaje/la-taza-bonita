@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "nombre": "Espresso",
+    "categoria": "Cafés",
+    "descripcion": "Café intenso y aromático",
+    "precio": 10000
+  },
+  {
+    "id": 2,
+    "nombre": "Cappuccino",
+    "categoria": "Cafés",
+    "descripcion": "Café con leche y espuma",
+    "precio": 18000
+  },
+  {
+    "id": 3,
+    "nombre": "Café con leche",
+    "categoria": "Cafés",
+    "descripcion": "Café suave con leche caliente",
+    "precio": 15000
+  },
+  {
+    "id": 4,
+    "nombre": "Café helado",
+    "categoria": "Bebidas frías",
+    "descripcion": "Café frío con hielo",
+    "precio": 20000
+  },
+  {
+    "id": 5,
+    "nombre": "Jugo de naranja",
+    "categoria": "Bebidas frías",
+    "descripcion": "Jugo natural de naranja",
+    "precio": 15000
+  },
+  {
+    "id": 6,
+    "nombre": "Frappé",
+    "categoria": "Bebidas frías",
+    "descripcion": "Bebida fría de café con hielo triturado",
+    "precio": 25000
+  },
+  {
+    "id": 7,
+    "nombre": "Croissant",
+    "categoria": "Salados",
+    "descripcion": "Croissant de manteca",
+    "precio": 12000
+  },
+  {
+    "id": 8,
+    "nombre": "Sándwich mixto",
+    "categoria": "Salados",
+    "descripcion": "Sándwich de jamón y queso",
+    "precio": 18000
+  },
+  {
+    "id": 9,
+    "nombre": "Chipa",
+    "categoria": "Salados",
+    "descripcion": "Chipa tradicional paraguaya",
+    "precio": 8000
+  },
+  {
+    "id": 10,
+    "nombre": "Brownie",
+    "categoria": "Dulces",
+    "descripcion": "Brownie de chocolate",
+    "precio": 15000
+  },
+  {
+    "id": 11,
+    "nombre": "Cheesecake",
+    "categoria": "Dulces",
+    "descripcion": "Tarta de queso con frutos rojos",
+    "precio": 22000
+  },
+  {
+    "id": 12,
+    "nombre": "Medialuna dulce",
+    "categoria": "Dulces",
+    "descripcion": "Medialuna suave y dulce",
+    "precio": 10000
+  }
+]
