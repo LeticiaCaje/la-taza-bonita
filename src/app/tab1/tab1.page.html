@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Menú</ion-title>
+    <ion-title>Menú - La Taza Bonita</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -28,36 +28,49 @@
     <p>{{ error }}</p>
   </div>
 
-  <ion-card *ngFor="let producto of productosFiltrados">
-    <ion-card-header>
-      <ion-card-title>{{ producto.nombre }}</ion-card-title>
-    </ion-card-header>
+  <div class="lista-productos">
 
-    <ion-card-content>
-      <p>{{ producto.categoria }}</p>
-      <p>{{ producto.descripcion }}</p>
-      <h2>Gs. {{ producto.precio | number:'1.0-0' }}</h2>
+    <ion-card *ngFor="let producto of productosFiltrados">
 
-      <div class="ion-text-center">
-        <ion-button
-          fill="outline"
-          (click)="quitarProducto(producto.id)"
-          [disabled]="obtenerCantidad(producto.id) === 0">
-          -
-        </ion-button>
+      <img
+        [src]="producto.imagen"
+        [alt]="producto.nombre"
+        class="imagen-producto">
 
-        <ion-badge>
-          {{ obtenerCantidad(producto.id) }}
-        </ion-badge>
+      <ion-card-header>
+        <ion-card-title>{{ producto.nombre }}</ion-card-title>
+      </ion-card-header>
 
-        <ion-button
-          fill="outline"
-          (click)="agregarProducto(producto)">
-          +
-        </ion-button>
-      </div>
+      <ion-card-content>
+        <p>{{ producto.categoria }}</p>
+        <p>{{ producto.descripcion }}</p>
 
-    </ion-card-content>
-  </ion-card>
+        <h2>Gs. {{ producto.precio | number:'1.0-0' }}</h2>
+
+        <div class="ion-text-center">
+
+          <ion-button
+            fill="outline"
+            (click)="quitarProducto(producto.id)"
+            [disabled]="obtenerCantidad(producto.id) === 0">
+            -
+          </ion-button>
+
+          <ion-badge>
+            {{ obtenerCantidad(producto.id) }}
+          </ion-badge>
+
+          <ion-button
+            fill="outline"
+            (click)="agregarProducto(producto)">
+            +
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
 
 </ion-content>
