@@ -5,11 +5,33 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Sucursales</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Nuestras sucursales"></app-explore-container>
+  <div class="ion-padding ion-text-center">
+    <h1>La Taza Bonita</h1>
+    <p>Conocé nuestras sucursales y horarios de atención.</p>
+  </div>
+
+  <ion-accordion-group>
+
+    <ion-accordion
+      *ngFor="let sucursal of sucursales"
+      [value]="sucursal.id">
+
+      <ion-item slot="header">
+        <ion-label>{{ sucursal.nombre }}</ion-label>
+      </ion-item>
+
+      <div class="ion-padding" slot="content">
+        <p><strong>Ubicación:</strong> {{ sucursal.ubicacion }}</p>
+        <p><strong>Horario:</strong> {{ sucursal.horario }}</p>
+      </div>
+
+    </ion-accordion>
+
+  </ion-accordion-group>
+
+  <div class="ion-padding ion-text-center">
+    <p>Información de sucursales ficticias para fines educativos.</p>
+  </div>
+
 </ion-content>
