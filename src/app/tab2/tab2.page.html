@@ -5,11 +5,57 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Pedido</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Mi pedido"></app-explore-container>
+  <div class="ion-text-center ion-padding"
+    *ngIf="obtenerPedido().length === 0">
+    <h2>Tu pedido está vacío</h2>
+    <p>Seleccioná los productos desde el menú.</p>
+  </div>
+
+  <ion-card *ngFor="let producto of obtenerPedido()">
+    <ion-card-header>
+      <ion-card-title>{{ producto.nombre }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>Precio unitario: Gs. {{ producto.precio | number:'1.0-0' }}</p>
+
+      <div class="ion-text-center">
+
+        <ion-button
+          fill="outline"
+          (click)="quitarProducto(producto.id)">
+          -
+        </ion-button>
+
+        <ion-badge>{{ producto.cantidad }}</ion-badge>
+
+        <ion-button
+          fill="outline"
+          (click)="agregarProducto(producto)">
+          +
+        </ion-button>
+
+      </div>
+
+      <h2>
+        Subtotal: Gs. {{ producto.precio * producto.cantidad | number:'1.0-0' }}
+      </h2>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="ion-padding" *ngIf="obtenerPedido().length > 0">
+
+    <h2>Total: Gs. {{ obtenerTotal() | number:'1.0-0' }}</h2>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      color="danger"
+      (click)="vaciarPedido()">
+      Vaciar pedido
+    </ion-button>
+
+  </div>
+
 </ion-content>
