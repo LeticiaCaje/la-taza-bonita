@@ -5,11 +5,26 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Menú</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="La Taza Bonita"></app-explore-container>
+  <div class="ion-text-center ion-padding" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando menú...</p>
+  </div>
+
+  <div class="ion-text-center ion-padding" *ngIf="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <ion-card *ngFor="let producto of productos">
+    <ion-card-header>
+      <ion-card-title>{{ producto.nombre }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>{{ producto.categoria }}</p>
+      <p>{{ producto.descripcion }}</p>
+      <h2>Gs. {{ producto.precio | number:'1.0-0' }}</h2>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
