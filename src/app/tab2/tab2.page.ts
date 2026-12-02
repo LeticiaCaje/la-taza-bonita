@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   IonHeader,
@@ -10,7 +10,8 @@ import {
   IonCardTitle,
   IonCardContent,
   IonButton,
-  IonBadge
+  IonBadge,
+  AlertController
 } from '@ionic/angular';
 
 import { Producto } from '../models/producto';
@@ -36,7 +37,15 @@ import { PedidoService } from '../services/pedido.service';
 })
 export class Tab2Page {
 
-  constructor(private pedidoService: PedidoService) {}
+  constructor(
+    private pedidoService: PedidoService,
+    private alertController: AlertController,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ionViewWillEnter() {
+    this.cdr.markForCheck();
+  }
 
   obtenerPedido() {
     return this.pedidoService.obtenerPedido();
@@ -56,6 +65,43 @@ export class Tab2Page {
 
   vaciarPedido() {
     this.pedidoService.vaciarPedido();
+    this.cdr.markForCheck();
+  }
+
+  async confirmarPedido() {
+    const alerta = await this.alertController.create({
+      header: 'Confirmar pedido',
+      message: '¿Deseas confirmar tu pedido?',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel'
+        },
+        {
+          text: 'Confirmar',
+          role: 'confirm'
+        }
+      ]
+    });
+
+    await alerta.present();
+
+    const resultado = await alerta.onDidDismiss();
+
+    if (resultado.role === 'confirm') {
+      this.vaciarPedido();
+      await this.mostrarConfirmacion();
+    }
+  }
+
+  async mostrarConfirmacion() {
+    const alerta = await this.alertController.create({
+      header: 'Pedido confirmado',
+      message: '¡Gracias por elegir La Taza Bonita!',
+      buttons: ['Aceptar']
+    });
+
+    await alerta.present();
   }
 
 }

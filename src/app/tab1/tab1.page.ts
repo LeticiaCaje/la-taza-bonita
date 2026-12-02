@@ -65,6 +65,10 @@ export class Tab1Page implements OnInit {
     this.cargarProductos();
   }
 
+  ionViewWillEnter() {
+    this.cdr.markForCheck();
+  }
+
   cargarProductos() {
     this.menuService.obtenerProductos().subscribe({
       next: (datos) => {
