@@ -6,6 +6,19 @@
 
 <ion-content [fullscreen]="true">
 
+  <ion-segment
+    [value]="categoriaSeleccionada"
+    (ionChange)="cambiarCategoria($event.detail.value?.toString() || 'Todos')"
+    [scrollable]="true">
+
+    <ion-segment-button
+      *ngFor="let categoria of categorias"
+      [value]="categoria">
+      <ion-label>{{ categoria }}</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
   <div class="ion-text-center ion-padding" *ngIf="cargando">
     <ion-spinner name="crescent"></ion-spinner>
     <p>Cargando menú...</p>
@@ -15,7 +28,7 @@
     <p>{{ error }}</p>
   </div>
 
-  <ion-card *ngFor="let producto of productos">
+  <ion-card *ngFor="let producto of productosFiltrados">
     <ion-card-header>
       <ion-card-title>{{ producto.nombre }}</ion-card-title>
     </ion-card-header>

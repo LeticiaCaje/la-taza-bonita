@@ -9,7 +9,10 @@ import {
   IonCardHeader,
   IonCardTitle,
   IonCardContent,
-  IonSpinner
+  IonSpinner,
+  IonSegment,
+  IonSegmentButton,
+  IonLabel
 } from '@ionic/angular';
 
 import { Producto } from '../models/producto';
@@ -29,12 +32,21 @@ import { MenuService } from '../services/menu.service';
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-    IonSpinner
+    IonSpinner,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel
   ],
 })
 export class Tab1Page implements OnInit {
 
   productos: Producto[] = [];
+  productosFiltrados: Producto[] = [];
+
+  categoriaSeleccionada = 'Todos';
+
+  categorias = ['Todos', 'Cafés', 'Bebidas frías', 'Salados', 'Dulces'];
+
   cargando = true;
   error = '';
 
@@ -51,6 +63,7 @@ export class Tab1Page implements OnInit {
     this.menuService.obtenerProductos().subscribe({
       next: (datos) => {
         this.productos = datos;
+        this.filtrarProductos();
         this.cargando = false;
         this.cdr.markForCheck();
       },
@@ -60,6 +73,21 @@ export class Tab1Page implements OnInit {
         this.cdr.markForCheck();
       }
     });
+  }
+
+  cambiarCategoria(valor: string) {
+    this.categoriaSeleccionada = valor;
+    this.filtrarProductos();
+  }
+
+  filtrarProductos() {
+    if (this.categoriaSeleccionada === 'Todos') {
+      this.productosFiltrados = this.productos;
+    } else {
+      this.productosFiltrados = this.productos.filter(
+        producto => producto.categoria === this.categoriaSeleccionada
+      );
+    }
   }
 
 }
