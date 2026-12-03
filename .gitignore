@@ -74,3 +74,11 @@ Thumbs.db
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Android / Capacitor
+/android/.gradle/
+/android/local.properties
+/android/build/
+/android/app/build/
+/android/captures/
+/android/.idea/
